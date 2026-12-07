@@ -210,6 +210,9 @@ tbody tr[data-id]:hover td{background:var(--s2)}
 {
 const SB_URL="https://bsadcnnhdkkablioqgtt.supabase.co";
 const SB_KEY="sb_publishable_WMnbEOgxbRa1nFiJbfs3iQ_vogNnIoh";
+const GUEST_URL="https://nye.vibance.co/";
+const ADMIN_HOST=/^nye\.admin\./.test(location.hostname)||/nye-admin/.test(location.pathname);
+const GUEST_HOST=location.hostname==="nye.vibance.co";
 
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>{u=String(u||"").trim();return /^https:\/\//i.test(u)?u:""};
@@ -506,12 +509,12 @@ const A={
   async start(){this.session=store("nye_admin");if(!this.session)return this.login();try{await this.load();this.render()}catch(e){store("nye_admin",null);this.login(e.message)}},
   async load(){this.data=await rpc("nye_admin_data",{p_session:this.session});if(!this.dirty)this.draft=clone(this.data.settings)},
   fail(e){if(/Not signed in/.test(e.message)){store("nye_admin",null);this.login("Your session ended. Log in again.")}else toast(e.message)},
-  link(){return location.origin+location.pathname},
+  link(){return GUEST_URL},
   login(msg){
     document.title="Host dashboard";
-    $("#app").innerHTML=`<header class="top"><div class="in"><a class="mark" href="./">NYE <b>Host</b></a></div></header><main class="wrap" style="max-width:440px"><section class="hero" style="padding-bottom:10px"><div class="eyebrow">Host dashboard</div><h1 style="font-size:52px">Log in</h1></section>
+    $("#app").innerHTML=`<header class="top"><div class="in"><a class="mark" href="${GUEST_URL}">NYE <b>Host</b></a></div></header><main class="wrap" style="max-width:440px"><section class="hero" style="padding-bottom:10px"><div class="eyebrow">Host dashboard</div><h1 style="font-size:52px">Log in</h1></section>
     <form class="card" id="lf" novalidate><label class="l" for="ae">Email</label><input id="ae" type="email" autocomplete="username" placeholder="Host email"><label class="l" for="ap">Password</label><input id="ap" type="password" autocomplete="current-password"><button class="btn block" style="margin-top:18px">Log in</button><div class="err" id="le">${msg&&msg!=="Not signed in"?esc(msg):""}</div></form>
-    <p class="foot"><a href="./">Back to the party page</a></p></main>`;
+    <p class="foot"><a href="${GUEST_URL}">Go to the party page</a></p></main>`;
     $("#ae").focus();
     $("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lf button");b.disabled=true;$("#le").textContent="";
       try{const r=await rpc("nye_admin_login",{p_email:$("#ae").value,p_password:$("#ap").value});if(r.error){$("#le").textContent=r.error;b.disabled=false;return}
@@ -520,7 +523,7 @@ const A={
   render(){
     document.title="Host dashboard";
     const tabs=[["overview","Overview"],["guests",`Guests (${this.data.guests.length})`],["cars","Cars"],["details","Event details"],["email","Email guests"],["setup","Email setup"],["account","Account"]];
-    $("#app").innerHTML=`<header class="top wide"><div class="in"><a class="mark" href="#admin">NYE <b>Host</b></a><div class="row"><button class="btn ghost sm" data-a="refresh">Refresh</button><a class="btn ghost sm" href="./" target="_blank" rel="noopener">Guest page</a></div></div></header>
+    $("#app").innerHTML=`<header class="top wide"><div class="in"><a class="mark" href="#admin">NYE <b>Host</b></a><div class="row"><button class="btn ghost sm" data-a="refresh">Refresh</button><a class="btn ghost sm" href="${GUEST_URL}" target="_blank" rel="noopener">Guest page</a></div></div></header>
     <main class="wrap wide">
       ${this.data.mail.configured?"":`<div class="banner" style="margin-top:18px">Email is not connected yet, so returning guests cannot get login codes and nobody gets emails. Finish <button class="link" data-tab="setup">Email setup</button> before you send the link.</div>`}
       <nav class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${this.tab===k?"on":""}">${l}</button>`).join("")}</nav>
@@ -734,12 +737,12 @@ const A={
   },
   b_account(){
     $("#pf").onsubmit=async e=>{e.preventDefault();$("#px").textContent="";try{const r=await rpc("nye_admin_change_password",{p_session:this.session,p_old:$("#po").value,p_new:$("#pn").value});if(r.error){$("#px").textContent=r.error;return}$("#po").value="";$("#pn").value="";toast("Password updated")}catch(err){this.fail(err)}};
-    $("[data-a=logout]").onclick=async()=>{try{await rpc("nye_admin_logout",{p_session:this.session})}catch(e){}store("nye_admin",null);location.href="./";};
+    $("[data-a=logout]").onclick=async()=>{try{await rpc("nye_admin_logout",{p_session:this.session})}catch(e){}store("nye_admin",null);this.session=null;this.login();};
   }
 };
 
 let mode="";
-function route(){const want=location.hash==="#admin"?"admin":"guest";if(want===mode)return;mode=want;closeLayer();clearInterval(cdTimer);if(want==="admin")A.start();else G.start()}
+function route(){const want=ADMIN_HOST||(location.hash==="#admin"&&!GUEST_HOST)?"admin":"guest";if(want===mode)return;mode=want;closeLayer();clearInterval(cdTimer);if(want==="admin")A.start();else G.start()}
 window.addEventListener("hashchange",route);
 route();
 }
