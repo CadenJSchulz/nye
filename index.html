@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NYE 2027</title>
+<meta name="description" content="RSVP for the NYE pregame, bar crawl, and sleepover.">
+<meta property="og:title" content="NYE 2027 RSVP">
+<meta property="og:description" content="Pregame, bar crawl, and crash at Caden's. Tap to RSVP.">
+<meta name="theme-color" content="#0b0b14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥂</text></svg>">
+<style>
+  :root{
+    --bg:#0b0b14; --panel:#14142a; --panel2:#1b1b36; --line:#2a2a4a; --text:#f3f1ea; --muted:#a3a1b8;
+    --gold:#f2c14e; --gold2:#ffdf8a; --green:#3ecf8e; --red:#ff6b6b; --amber:#ffb347; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  body{background:radial-gradient(1200px 600px at 50% -200px,#2a1f4a 0%,transparent 60%),var(--bg);min-height:100vh}
+  a{color:var(--gold2)}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 80px}
+  .wide{max-width:1100px}
+  h1,h2,h3{margin:0;line-height:1.2}
+  .hero{text-align:center;padding:28px 0 18px}
+  .hero .eyebrow{letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:12px;font-weight:700}
+  .hero h1{font-size:44px;font-weight:800;margin:8px 0;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);margin:0}
+  .countdown{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .countdown div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:64px}
+  .countdown b{display:block;font-size:22px}
+  .countdown span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .banner{background:linear-gradient(90deg,#3a2a0a,#2a1f4a);border:1px solid #5a4a1a;border-radius:var(--radius);padding:12px 16px;margin:16px 0;white-space:pre-line}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+  .card h2{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .pre{white-space:pre-line}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+  input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font:inherit;font-size:16px}
+  textarea{min-height:80px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg button{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 6px;font:inherit;font-weight:600;cursor:pointer}
+  .seg button.on{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1300;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--gold2)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--gold)}
+  .btn.danger{background:transparent;color:var(--red);border:1px solid #5a2a2a}
+  .btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+  .btn.block{width:100%}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}.hero h1{font-size:36px}}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;font-weight:600;white-space:pre-line}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line)}
+  .pill.yes{background:#123d2c;color:var(--green);border-color:#1d5c42}
+  .pill.no{background:#3d1717;color:var(--red);border-color:#5c2222}
+  .pill.maybe{background:#3d2e12;color:var(--amber);border-color:#5c461d}
+  .pill.na{color:var(--muted)}
+  .code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:700;letter-spacing:.05em}
+  .lock{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;color:var(--muted)}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .timeline li:last-child{border-bottom:0}
+  .timeline .t{color:var(--gold);font-weight:700}
+  .guests{display:flex;flex-direction:column;gap:6px}
+  .guest{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .guest:last-child{border-bottom:0}
+  .icons{display:flex;gap:6px;font-size:13px}
+  .status{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .status div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .status div span{display:block;font-size:12px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .err{color:var(--red);font-size:14px;margin-top:8px}
+  .hide{display:none!important}
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+  /* admin */
+  .tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:10px 0 6px}
+  .tabs button{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+  .tabs button.on{color:var(--text);border-bottom-color:var(--gold)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .stat b{font-size:30px;display:block}
+  .stat span{color:var(--muted);font-size:13px}
+  .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;user-select:none}
+  td select{padding:6px 8px;font-size:14px;width:auto}
+  .tablewrap{overflow-x:auto}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .toggle input{width:auto;transform:scale(1.4)}
+  .sched-row{display:grid;grid-template-columns:120px 1fr auto;gap:8px;margin-bottom:8px}
+  .savebar{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:20px 0 10px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}
+  .linkbox{display:flex;gap:8px}
+  .linkbox input{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap"><p class="muted" style="text-align:center;padding-top:80px">Loading the party...</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL = "https://bsadcnnhdkkablioqgtt.supabase.co";
+const SB_KEY = "sb_publishable_WMnbEOgxbRa1nFiJbfs3iQ_vogNnIoh";
+const ADMIN_HASH = "#admin";
+
+/* ---------- helpers ---------- */
+function esc(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeUrl(u){u=String(u||"").trim();return /^https:\/\//i.test(u)?u:""}
+function $(s,r=document){return r.querySelector(s)}
+function $$(s,r=document){return [...r.querySelectorAll(s)]}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function uuid(){if(crypto.randomUUID)return crypto.randomUUID();return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=="x"?r:(r&3|8)).toString(16)})}
+async function rpc(fn,args){
+  const res=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"apikey":SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})});
+  const txt=await res.text(); let data=null; try{data=txt?JSON.parse(txt):null}catch(e){data=txt}
+  if(!res.ok){throw new Error((data&&data.message)||"Something went wrong. Try again.")}
+  return data;
+}
+async function copy(text,label){try{await navigator.clipboard.writeText(text);toast(label||"Copied")}catch(e){prompt("Copy this:",text)}}
+const LABEL={pregame:{yes:"Yes",no:"No",maybe:"Maybe"},ticket:{yes:"Bought",no:"Not yet",not_going:"Skipping crawl"},overnight:{yes:"Yes",no:"No",maybe:"Maybe"}};
+function pill(kind,val){const cls=val==="yes"?"yes":val==="no"?(kind==="ticket"?"maybe":"no"):val==="maybe"?"maybe":"na";return `<span class="pill ${cls}">${esc(LABEL[kind][val]||val)}</span>`}
+function fmtDate(d){if(!d)return"";const x=new Date(d+"T12:00:00");if(isNaN(x))return d;return x.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}
+function mapsLink(addr){return "https://maps.google.com/?q="+encodeURIComponent(addr)}
+
+/* ---------- router ---------- */
+window.addEventListener("hashchange",route);
+route();
+function route(){ if(location.hash===ADMIN_HASH) Admin.start(); else Guest.start(); }
+
+/* =====================================================================
+   GUEST VIEW
+   ===================================================================== */
+const Guest={
+  token:null, ev:null, me:null, editing:false, form:null, timer:null,
+  async start(){
+    clearInterval(this.timer);
+    this.token=store("nye_token");
+    if(!this.token){this.token=uuid();store("nye_token",this.token)}
+    try{
+      const [ev,me]=await Promise.all([rpc("nye_get_event",{p_token:this.token}),rpc("nye_get_my_rsvp",{p_token:this.token})]);
+      this.ev=ev||{}; this.me=me; this.editing=!me;
+      this.form=me?{...me}:{name:store("nye_name")||"",phone:"",pregame:"",ticket:"",overnight:"",plus_ones:0,notes:""};
+      document.title=this.ev.title||"NYE";
+      this.render();
+      this.timer=setInterval(()=>this.tick(),1000);
+    }catch(e){
+      $("#app").innerHTML=`<div class="wrap"><div class="card"><h2>Can't load right now</h2><p class="muted">${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div></div>`;
+    }
+  },
+  tick(){
+    const el=$("#cd"); if(!el||!this.ev.date)return;
+    const target=new Date(this.ev.date+"T00:00:00"); target.setDate(target.getDate()+1);
+    let s=Math.max(0,Math.floor((target-new Date())/1000));
+    if(s===0){el.innerHTML=`<div><b>🎆</b><span>Happy New Year</span></div>`;return}
+    const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+    el.innerHTML=[[d,"days"],[h,"hrs"],[m,"min"],[s,"sec"]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+  },
+  render(){
+    const e=this.ev;
+    const sched=Array.isArray(e.schedule)?e.schedule.filter(x=>x&&(x.time||x.what)):[];
+    const ticketUrl=safeUrl(e.ticket_link);
+    const venmo=String(e.venmo||"").replace(/^@/,"");
+    const phoneDigits=String(e.host_phone||"").replace(/[^\d+]/g,"");
+    $("#app").innerHTML=`
+    <div class="wrap">
+      <header class="hero">
+        <div class="eyebrow">${esc(fmtDate(e.date))}</div>
+        <h1>${esc(e.title||"NYE")}</h1>
+        <p>${esc(e.subtitle||"")}</p>
+        <div class="countdown" id="cd"></div>
+      </header>
+      ${e.banner?`<div class="banner">📣 ${esc(e.banner)}</div>`:""}
+
+      ${this.rsvpCard()}
+
+      <section class="card">
+        <h2>🍾 Pregame</h2>
+        <dl class="kv">
+          ${e.pregame_time?`<dt>Time</dt><dd>${esc(e.pregame_time)}</dd>`:""}
+          ${e.address?`<dt>Where</dt><dd>${esc(e.address)}</dd>`:""}
+          ${e.address_notes?`<dt>Notes</dt><dd>${esc(e.address_notes)}</dd>`:""}
+        </dl>
+        ${e.address?`<div class="row" style="margin-top:12px"><a class="btn sm" href="${esc(mapsLink(e.address))}" target="_blank" rel="noopener">Open in Maps</a><button class="btn ghost sm" data-copy="${esc(e.address)}">Copy address</button></div>`:""}
+        ${e.address_locked?`<div class="lock" style="margin-top:12px">🔒 RSVP above to see the address.</div>`:""}
+      </section>
+
+      <section class="card">
+        <h2>🎟️ Bar crawl</h2>
+        <dl class="kv">
+          ${e.crawl_name?`<dt>Event</dt><dd>${esc(e.crawl_name)}</dd>`:""}
+          ${e.crawl_time?`<dt>Time</dt><dd>${esc(e.crawl_time)}</dd>`:""}
+          ${e.crawl_checkin?`<dt>Check-in</dt><dd>${esc(e.crawl_checkin)}</dd>`:""}
+          ${e.ticket_price?`<dt>Price</dt><dd>${esc(e.ticket_price)}</dd>`:""}
+          ${e.ticket_deadline?`<dt>Buy by</dt><dd>${esc(e.ticket_deadline)}</dd>`:""}
+        </dl>
+        ${e.promo_code?`<label>Promo code</label><div class="code"><span>${esc(e.promo_code)}</span><button class="btn sm" data-copy="${esc(e.promo_code)}">Copy</button></div>`:""}
+        ${e.promo_locked?`<div class="lock" style="margin-top:12px">🔒 RSVP above to get the promo code.</div>`:""}
+        ${ticketUrl?`<a class="btn block" style="margin-top:14px" href="${esc(ticketUrl)}" target="_blank" rel="noopener">Buy your ticket</a>`:`<p class="muted small" style="margin-top:12px">Ticket link coming soon.</p>`}
+        ${this.me&&this.me.ticket==="no"&&ticketUrl?`<p class="small" style="margin-top:10px">Bought it? Tap <b>Edit my RSVP</b> above and mark it as bought.</p>`:""}
+      </section>
+
+      ${(e.overnight_info||e.overnight_bring_list)?`
+      <section class="card">
+        <h2>🛏️ Spending the night</h2>
+        ${e.overnight_info?`<p class="pre" style="margin-top:0">${esc(e.overnight_info)}</p>`:""}
+        ${e.overnight_bring_list?`<label>Bring for the night</label><p class="pre" style="margin:0">${esc(e.overnight_bring_list)}</p>`:""}
+      </section>`:""}
+
+      ${e.bring_list||e.dress_code?`
+      <section class="card">
+        <h2>🎒 What to bring</h2>
+        ${e.bring_list?`<p class="pre" style="margin-top:0">${esc(e.bring_list)}</p>`:""}
+        ${e.dress_code?`<label>Dress code</label><p class="pre" style="margin:0">${esc(e.dress_code)}</p>`:""}
+      </section>`:""}
+
+      ${sched.length?`
+      <section class="card">
+        <h2>🕘 The plan</h2>
+        <ul class="timeline">${sched.map(s=>`<li><span class="t">${esc(s.time)}</span><span>${esc(s.what)}</span></li>`).join("")}</ul>
+      </section>`:""}
+
+      ${e.faq?`<section class="card"><h2>❓ Good to know</h2><p class="pre" style="margin:0">${esc(e.faq)}</p></section>`:""}
+
+      ${Array.isArray(e.guests)?this.guestList(e.guests):""}
+
+      ${(phoneDigits||venmo)?`
+      <section class="card">
+        <h2>📱 Contact ${esc(e.host_name||"the host")}</h2>
+        <div class="row">
+          ${phoneDigits?`<a class="btn sm" href="sms:${esc(phoneDigits)}">Text ${esc(e.host_name||"host")}</a>`:""}
+          ${venmo?`<a class="btn ghost sm" href="https://venmo.com/u/${esc(encodeURIComponent(venmo))}" target="_blank" rel="noopener">Venmo @${esc(venmo)}</a>`:""}
+        </div>
+      </section>`:""}
+
+      <p class="foot">Your RSVP is saved on this device. On a new phone? <a href="#" id="findLink">Find my RSVP</a></p>
+      <div class="card hide" id="findCard">
+        <h2>Find my RSVP</h2>
+        <p class="muted small" style="margin-top:0">Works if you added your phone number when you signed up.</p>
+        <label for="fName">Name</label><input id="fName" autocomplete="name">
+        <label for="fPhone">Phone</label><input id="fPhone" inputmode="tel" autocomplete="tel">
+        <button class="btn block" style="margin-top:14px" id="findBtn">Find it</button>
+        <div class="err" id="findErr"></div>
+      </div>
+    </div>`;
+    this.tick();
+    this.bind();
+  },
+  rsvpCard(){
+    const e=this.ev, f=this.form, me=this.me;
+    if(me&&!this.editing){
+      return `<section class="card" style="border-color:#5a4a1a">
+        <h2>✅ You're on the list, ${esc(me.name.split(" ")[0])}</h2>
+        <div class="status">
+          <div><span>Pregame</span>${pill("pregame",me.pregame)}</div>
+          <div><span>Crawl ticket</span>${pill("ticket",me.ticket)}</div>
+          <div><span>Staying over</span>${pill("overnight",me.overnight)}</div>
+        </div>
+        ${me.plus_ones?`<p class="small muted" style="margin:0 0 8px">Bringing +${me.plus_ones}</p>`:""}
+        <button class="btn ghost block" id="editBtn">Edit my RSVP</button>
+      </section>`;
+    }
+    if(e.rsvp_open===false&&!me){return `<section class="card"><h2>RSVPs are closed</h2><p class="muted">Text ${esc(e.host_name||"the host")} if you still want in.</p></section>`}
+    const seg=(key,opts)=>`<div class="seg" data-key="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" class="${f[key]===v?"on":""}">${l}</button>`).join("")}</div>`;
+    return `<section class="card" style="border-color:#5a4a1a">
+      <h2>${me?"✏️ Edit your RSVP":"🥂 RSVP"}</h2>
+      <label for="rName">Your name</label>
+      <input id="rName" autocomplete="name" placeholder="First and last name" value="${esc(f.name)}" maxlength="60">
+      <label for="rPhone">Phone <span class="muted small">(optional, lets you find your RSVP on another device)</span></label>
+      <input id="rPhone" inputmode="tel" autocomplete="tel" placeholder="(630) 555-1234" value="${esc(f.phone||"")}" maxlength="25">
+      <label>Coming to the pregame?</label>
+      ${seg("pregame",[["yes","Yes"],["maybe","Maybe"],["no","No"]])}
+      <label>Bought your bar crawl ticket?</label>
+      ${seg("ticket",[["yes","Bought"],["no","Not yet"],["not_going","Skipping"]])}
+      <label>Spending the night?</label>
+      ${seg("overnight",[["yes","Yes"],["maybe","Maybe"],["no","No"]])}
+      <label for="rPlus">Bringing anyone?</label>
+      <select id="rPlus">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${+f.plus_ones===n?"selected":""}>${n===0?"Just me":"+"+n}</option>`).join("")}</select>
+      <label for="rNotes">Anything Caden should know? <span class="muted small">(optional)</span></label>
+      <textarea id="rNotes" maxlength="500" placeholder="Arriving late, bringing speakers, etc.">${esc(f.notes||"")}</textarea>
+      <button class="btn block" style="margin-top:16px" id="saveBtn">${me?"Save changes":"I'm in"}</button>
+      ${me?`<button class="btn ghost block" style="margin-top:8px" id="cancelBtn">Cancel</button>`:""}
+      <div class="err" id="rErr"></div>
+    </section>`;
+  },
+  guestList(g){
+    const heads=g.reduce((a,x)=>a+(x.pregame==="yes"?1+(+x.plus_ones||0):0),0);
+    return `<section class="card">
+      <h2>👯 Who's coming <span class="muted small" style="font-weight:500">${heads} at pregame</span></h2>
+      ${g.length?`<div class="guests">${g.map(x=>`<div class="guest"><span>${esc(x.name)}${x.plus_ones?` <span class="muted small">+${x.plus_ones}</span>`:""}</span>
+        <span class="icons">${x.pregame==="yes"?"🍾":""}${x.ticket==="yes"?"🎟️":""}${x.overnight==="yes"?"🛏️":""}${x.pregame==="maybe"?'<span class="muted">maybe</span>':""}${x.pregame==="no"&&x.ticket!=="yes"?'<span class="muted">can\'t make it</span>':""}</span></div>`).join("")}</div>
+        <p class="muted small" style="margin:10px 0 0">🍾 pregame &nbsp; 🎟️ has ticket &nbsp; 🛏️ staying over</p>`
+      :`<p class="muted" style="margin:0">Be the first to RSVP.</p>`}
+    </section>`;
+  },
+  bind(){
+    $$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+    $$(".seg").forEach(s=>s.onclick=ev=>{const b=ev.target.closest("button");if(!b)return;this.form[s.dataset.key]=b.dataset.v;$$("button",s).forEach(x=>x.classList.toggle("on",x===b))});
+    const keep=()=>{if(!$("#rName"))return;this.form.name=$("#rName").value;this.form.phone=$("#rPhone").value;this.form.plus_ones=+$("#rPlus").value;this.form.notes=$("#rNotes").value};
+    $$("#rName,#rPhone,#rPlus,#rNotes").forEach(i=>i.oninput=keep);
+    const edit=$("#editBtn"); if(edit)edit.onclick=()=>{this.editing=true;this.form={...this.me};this.render();$("#rName").focus()};
+    const cancel=$("#cancelBtn"); if(cancel)cancel.onclick=()=>{this.editing=false;this.render()};
+    const save=$("#saveBtn"); if(save)save.onclick=()=>this.save();
+    $("#findLink").onclick=ev=>{ev.preventDefault();$("#findCard").classList.toggle("hide");$("#fName").focus()};
+    $("#findBtn").onclick=()=>this.find();
+  },
+  async save(){
+    const f=this.form, err=$("#rErr"); err.textContent="";
+    if(!f.name.trim()){err.textContent="Add your name so Caden knows who you are.";$("#rName").focus();return}
+    const missing=["pregame","ticket","overnight"].filter(k=>!f[k]);
+    if(missing.length){err.textContent="Answer all three questions above.";return}
+    const btn=$("#saveBtn"); btn.disabled=true; btn.textContent="Saving...";
+    try{
+      const wasNew=!this.me;
+      this.me=await rpc("nye_save_rsvp",{p_token:this.token,p_name:f.name,p_phone:f.phone,p_pregame:f.pregame,p_ticket:f.ticket,p_overnight:f.overnight,p_plus_ones:+f.plus_ones||0,p_notes:f.notes});
+      store("nye_name",this.me.name);
+      this.editing=false;
+      this.ev=await rpc("nye_get_event",{p_token:this.token})||this.ev;
+      this.render(); window.scrollTo({top:0,behavior:"smooth"});
+      toast(wasNew?"You're in 🎉":"Saved");
+    }catch(e){err.textContent=e.message;btn.disabled=false;btn.textContent="Try again"}
+  },
+  async find(){
+    const n=$("#fName").value.trim(),p=$("#fPhone").value.trim(),err=$("#findErr");err.textContent="";
+    if(!n||!p){err.textContent="Enter the name and phone you signed up with.";return}
+    try{
+      const t=await rpc("nye_find_rsvp",{p_name:n,p_phone:p});
+      if(!t){err.textContent="No match. Check spelling, or just RSVP again.";return}
+      store("nye_token",t); toast("Found you"); this.start();
+    }catch(e){err.textContent=e.message}
+  }
+};
+
+/* =====================================================================
+   ADMIN VIEW
+   ===================================================================== */
+const Admin={
+  session:null, data:null, tab:"overview", filter:"all", q:"", sort:{k:"created_at",d:1}, draft:null, dirty:false,
+  async start(){
+    this.session=store("nye_admin");
+    if(!this.session)return this.loginView();
+    try{await this.load();this.render()}catch(e){store("nye_admin",null);this.loginView(e.message)}
+  },
+  async load(){this.data=await rpc("nye_admin_data",{p_session:this.session});this.draft=JSON.parse(JSON.stringify(this.data.settings||{}));this.dirty=false},
+  loginView(msg){
+    document.title="Admin";
+    $("#app").innerHTML=`<div class="wrap" style="max-width:420px">
+      <header class="hero"><div class="eyebrow">Host dashboard</div><h1>Sign in</h1></header>
+      <form class="card" id="loginForm">
+        <label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="username" value="cadenschulz@gmail.com">
+        <label for="aPw">Password</label><input id="aPw" type="password" autocomplete="current-password">
+        <button class="btn block" style="margin-top:16px" id="loginBtn">Sign in</button>
+        <div class="err" id="lErr">${msg&&msg!=="Not signed in"?esc(msg):""}</div>
+      </form>
+      <p class="foot"><a href="#">Back to the party page</a></p>
+    </div>`;
+    $("#aPw").focus();
+    $("#loginForm").onsubmit=async ev=>{
+      ev.preventDefault(); const b=$("#loginBtn"); b.disabled=true; $("#lErr").textContent="";
+      try{
+        const r=await rpc("nye_admin_login",{p_email:$("#aEmail").value,p_password:$("#aPw").value});
+        if(r.error){$("#lErr").textContent=r.error;b.disabled=false;return}
+        this.session=r.session; store("nye_admin",r.session); await this.load(); this.render();
+      }catch(e){$("#lErr").textContent=e.message;b.disabled=false}
+    };
+  },
+  render(){
+    document.title="Admin · "+(this.data.settings.title||"NYE");
+    const tabs=[["overview","Overview"],["guests","Guests"],["details","Event details"],["account","Account"]];
+    $("#app").innerHTML=`<div class="wrap wide">
+      <div class="topbar">
+        <div><div class="eyebrow" style="color:var(--gold);font-size:12px;letter-spacing:.2em;font-weight:700">HOST DASHBOARD</div><h1 style="font-size:26px">${esc(this.data.settings.title||"NYE")}</h1></div>
+        <div class="row"><button class="btn ghost sm" id="refresh">Refresh</button><a class="btn ghost sm" href="#" target="_blank">View guest page</a></div>
+      </div>
+      <div class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${this.tab===k?"on":""}">${l}</button>`).join("")}</div>
+      <div id="tabBody">${this["tab_"+this.tab]()}</div>
+    </div>`;
+    $$("[data-tab]").forEach(b=>b.onclick=()=>{if(this.tab==="details"&&this.dirty&&!confirm("You have unsaved changes. Leave anyway?"))return;this.tab=b.dataset.tab;if(this.tab==="details"&&!this.dirty)this.draft=JSON.parse(JSON.stringify(this.data.settings));this.render()});
+    $("#refresh").onclick=async()=>{if(this.dirty&&!confirm("Discard unsaved detail changes?"))return;try{await this.load();this.render();toast("Up to date")}catch(e){this.fail(e)}};
+    this["bind_"+this.tab]&&this["bind_"+this.tab]();
+  },
+  fail(e){if(/Not signed in/.test(e.message)){store("nye_admin",null);this.loginView("Session expired. Sign in again.")}else toast(e.message)},
+  guestLink(){return location.origin+location.pathname},
+
+  /* ----- overview ----- */
+  tab_overview(){
+    const r=this.data.rsvps, n=r.length;
+    const c=(k,v)=>r.filter(x=>x[k]===v).length;
+    const heads=r.filter(x=>x.pregame==="yes").reduce((a,x)=>a+1+(x.plus_ones||0),0);
+    const crawlGoing=r.filter(x=>x.ticket!=="not_going").length;
+    const pct=(a,b)=>b?Math.round(a/b*100):0;
+    const needTicket=r.filter(x=>x.ticket==="no");
+    const recent=[...r].sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,6);
+    return `
+    <div class="card"><h2>🔗 Link for the group chat</h2>
+      <div class="linkbox"><input readonly value="${esc(this.guestLink())}" id="glink"><button class="btn sm" id="copyLink">Copy</button></div>
+      <button class="btn ghost sm" style="margin-top:10px" id="copyInvite">Copy invite text</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${n}</b><span>RSVPs</span></div>
+      <div class="stat"><b>${heads}</b><span>Headcount at pregame (with +1s)</span></div>
+      <div class="stat"><b>${c("pregame","yes")}</b><span>Pregame yes · ${c("pregame","maybe")} maybe</span></div>
+      <div class="stat"><b>${c("ticket","yes")}/${crawlGoing}</b><span>Crawl tickets bought</span><div class="bar"><i style="width:${pct(c("ticket","yes"),crawlGoing)}%"></i></div></div>
+      <div class="stat"><b>${c("overnight","yes")}</b><span>Staying over · ${c("overnight","maybe")} maybe</span></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>⚠️ Still need a ticket (${needTicket.length})</h2>
+        ${needTicket.length?`<p style="margin:0">${needTicket.map(x=>esc(x.name)).join(", ")}</p><button class="btn ghost sm" style="margin-top:12px" id="copyNudge">Copy reminder text</button>`:`<p class="muted" style="margin:0">Everyone going to the crawl has a ticket.</p>`}
+      </div>
+      <div class="card"><h2>🛏️ Sleeping over (${c("overnight","yes")})</h2>
+        <p style="margin:0">${r.filter(x=>x.overnight==="yes").map(x=>esc(x.name)+(x.plus_ones?` (+${x.plus_ones})`:"")).join(", ")||'<span class="muted">Nobody yet</span>'}</p>
+        ${c("overnight","maybe")?`<p class="muted small" style="margin:8px 0 0">Maybe: ${r.filter(x=>x.overnight==="maybe").map(x=>esc(x.name)).join(", ")}</p>`:""}
+      </div>
+    </div>
+    <div class="card"><h2>🕘 Latest activity</h2>
+      ${recent.length?recent.map(x=>`<div class="guest"><span><b>${esc(x.name)}</b>${x.notes?` <span class="muted small">"${esc(x.notes)}"</span>`:""}</span><span class="muted small">${new Date(x.updated_at).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</span></div>`).join(""):`<p class="muted" style="margin:0">No RSVPs yet. Send the link to the group chat.</p>`}
+    </div>`;
+  },
+  bind_overview(){
+    $("#copyLink").onclick=()=>copy(this.guestLink(),"Link copied");
+    const s=this.data.settings;
+    $("#copyInvite").onclick=()=>copy(`${s.title||"NYE"} 🥂\nPregame at my place, bar crawl, and you can crash after.\nRSVP here so I know who's coming, if you got your crawl ticket, and if you're staying over:\n${this.guestLink()}`,"Invite copied");
+    const nb=$("#copyNudge"); if(nb)nb.onclick=()=>copy(`Reminder: grab your bar crawl ticket${s.promo_code?` (use code ${s.promo_code})`:""}${safeUrl(s.ticket_link)?`: ${s.ticket_link}`:""}\nThen update your RSVP: ${this.guestLink()}`,"Reminder copied");
+  },
+
+  /* ----- guests ----- */
+  tab_guests(){
+    const f=[["all","All"],["pregame","Pregame yes"],["maybe","Any maybe"],["needticket","Needs ticket"],["ticket","Has ticket"],["overnight","Staying over"],["out","Not coming"]];
+    return `<div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div class="chips">${f.map(([k,l])=>`<button class="chip ${this.filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>
+        <div class="row"><button class="btn ghost sm" id="copyNames">Copy names</button><button class="btn ghost sm" id="csv">Export CSV</button></div>
+      </div>
+      <input id="q" placeholder="Search names, phones, notes" style="margin-top:12px" value="${esc(this.q)}">
+      <div class="tablewrap" style="margin-top:8px"><table>
+        <thead><tr>${[["name","Name"],["phone","Phone"],["pregame","Pregame"],["ticket","Ticket"],["overnight","Overnight"],["plus_ones","+"],["notes","Notes"],["created_at","Signed up"]].map(([k,l])=>`<th data-sort="${k}">${l}${this.sort.k===k?(this.sort.d>0?" ↑":" ↓"):""}</th>`).join("")}<th></th></tr></thead>
+        <tbody id="gBody"></tbody>
+      </table></div>
+      <p class="muted small" id="gCount" style="margin:10px 0 0"></p>
+    </div>`;
+  },
+  filtered(){
+    const q=this.q.toLowerCase(), f=this.filter;
+    let r=this.data.rsvps.filter(x=>{
+      if(q&&![x.name,x.phone,x.notes].join(" ").toLowerCase().includes(q))return false;
+      if(f==="pregame")return x.pregame==="yes";
+      if(f==="maybe")return x.pregame==="maybe"||x.overnight==="maybe";
+      if(f==="needticket")return x.ticket==="no";
+      if(f==="ticket")return x.ticket==="yes";
+      if(f==="overnight")return x.overnight==="yes";
+      if(f==="out")return x.pregame==="no"&&x.ticket!=="yes";
+      return true;
+    });
+    const {k,d}=this.sort;
+    return r.sort((a,b)=>{const A=a[k]??"",B=b[k]??"";return (typeof A==="number"?A-B:String(A).localeCompare(String(B)))*d});
+  },
+  drawRows(){
+    const rows=this.filtered();
+    const sel=(id,k,opts)=>`<select data-id="${id}" data-k="${k}">${opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select>`;
+    $("#gBody").innerHTML=rows.map(x=>`<tr>
+      <td><b>${esc(x.name)}</b></td>
+      <td>${x.phone?`<a href="sms:${esc(x.phone.replace(/[^\d+]/g,""))}">${esc(x.phone)}</a>`:'<span class="muted">-</span>'}</td>
+      <td>${sel(x.id,"pregame",[["yes","Yes"],["maybe","Maybe"],["no","No"]])}</td>
+      <td>${sel(x.id,"ticket",[["yes","Bought"],["no","Not yet"],["not_going","Skipping"]])}</td>
+      <td>${sel(x.id,"overnight",[["yes","Yes"],["maybe","Maybe"],["no","No"]])}</td>
+      <td>${sel(x.id,"plus_ones",[0,1,2,3,4,5].map(n=>[n,n]))}</td>
+      <td class="small" style="max-width:220px">${esc(x.notes||"")}</td>
+      <td class="small muted">${new Date(x.created_at).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</td>
+      <td><button class="btn danger sm" data-del="${x.id}" aria-label="Remove ${esc(x.name)}">Remove</button></td>
+    </tr>`).join("")||`<tr><td colspan="9" class="muted">No guests match.</td></tr>`;
+    rows.forEach(x=>["pregame","ticket","overnight","plus_ones"].forEach(k=>{const s=$(`select[data-id="${x.id}"][data-k="${k}"]`);if(s)s.value=x[k]}));
+    $("#gCount").textContent=`Showing ${rows.length} of ${this.data.rsvps.length}`;
+    $$("#gBody select").forEach(s=>s.onchange=async()=>{
+      const id=s.dataset.id,k=s.dataset.k,v=k==="plus_ones"?+s.value:s.value;
+      try{const r=await rpc("nye_admin_update_rsvp",{p_session:this.session,p_id:id,p_data:{[k]:v}});const i=this.data.rsvps.findIndex(x=>x.id===id);this.data.rsvps[i]=r;toast("Updated")}catch(e){this.fail(e)}
+    });
+    $$("[data-del]").forEach(b=>b.onclick=async()=>{
+      const g=this.data.rsvps.find(x=>x.id===b.dataset.del);
+      if(!confirm(`Remove ${g.name} from the list? This can't be undone.`))return;
+      try{await rpc("nye_admin_delete_rsvp",{p_session:this.session,p_id:g.id});this.data.rsvps=this.data.rsvps.filter(x=>x.id!==g.id);this.drawRows();toast(`Removed ${g.name}`)}catch(e){this.fail(e)}
+    });
+  },
+  bind_guests(){
+    this.drawRows();
+    $$("[data-f]").forEach(b=>b.onclick=()=>{this.filter=b.dataset.f;$$("[data-f]").forEach(x=>x.classList.toggle("on",x===b));this.drawRows()});
+    $("#q").oninput=e=>{this.q=e.target.value;this.drawRows()};
+    $$("th[data-sort]").forEach(th=>th.onclick=()=>{const k=th.dataset.sort;this.sort=this.sort.k===k?{k,d:-this.sort.d}:{k,d:1};this.render()});
+    $("#copyNames").onclick=()=>copy(this.filtered().map(x=>x.name).join("\n"),"Names copied");
+    $("#csv").onclick=()=>{
+      const cols=["name","phone","pregame","ticket","overnight","plus_ones","notes","created_at","updated_at"];
+      const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+      const csv=[cols.join(","),...this.filtered().map(r=>cols.map(c=>q(r[c])).join(","))].join("\n");
+      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="nye-rsvps.csv";a.click();
+    };
+  },
+
+  /* ----- details ----- */
+  tab_details(){
+    const d=this.draft;
+    const field=(k,l,ph="",type="text",hint="")=>`<label for="d_${k}">${l}${hint?` <span class="muted small">${hint}</span>`:""}</label><input id="d_${k}" data-k="${k}" type="${type}" value="${esc(d[k]||"")}" placeholder="${esc(ph)}">`;
+    const area=(k,l,ph="",hint="")=>`<label for="d_${k}">${l}${hint?` <span class="muted small">${hint}</span>`:""}</label><textarea id="d_${k}" data-k="${k}" placeholder="${esc(ph)}">${esc(d[k]||"")}</textarea>`;
+    const tog=(k,l,hint)=>`<div class="toggle"><div><b>${l}</b><div class="muted small">${hint}</div></div><input type="checkbox" data-k="${k}" ${d[k]===true?"checked":""}></div>`;
+    const sched=Array.isArray(d.schedule)?d.schedule:[];
+    return `
+    <div class="card"><h2>✨ The basics</h2>
+      <div class="grid2"><div>${field("title","Party name","NYE 2027")}</div><div>${field("date","Date","","date")}</div></div>
+      ${field("subtitle","Tagline","Pregame, bar crawl, and crash at my place")}
+      <div class="grid2"><div>${field("host_name","Your name (shown to guests)","Caden")}</div><div>${field("host_phone","Your phone","For the Text button","tel")}</div></div>
+      ${field("venmo","Venmo username","caden-schulz","text","(optional, for splitting costs)")}
+      ${area("banner","Announcement banner","Shows at the top of the page. Leave blank to hide.")}
+    </div>
+    <div class="card"><h2>🍾 Pregame</h2>
+      ${field("pregame_time","Start time","7:00 PM")}
+      ${area("address","Address","123 Main St, Glen Ellyn, IL")}
+      ${area("address_notes","Arrival notes","Parking, door code, which entrance, etc.")}
+    </div>
+    <div class="card"><h2>🎟️ Bar crawl</h2>
+      ${field("crawl_name","Crawl name","Chicago NYE Bar Crawl")}
+      <div class="grid2"><div>${field("crawl_time","Crawl time","9:00 PM to 2:00 AM")}</div><div>${field("ticket_price","Ticket price","$35")}</div></div>
+      ${field("crawl_checkin","Check-in spot","Bar name and address")}
+      ${field("ticket_link","Ticket link","https://...","url","(must start with https://)")}
+      <div class="grid2"><div>${field("promo_code","Promo code","CADEN20")}</div><div>${field("ticket_deadline","Buy by","Dec 20, price goes up after")}</div></div>
+    </div>
+    <div class="card"><h2>🛏️ Overnight</h2>
+      ${area("overnight_info","Overnight details","Where people sleep, how many spots, checkout time, breakfast plans...")}
+      ${area("overnight_bring_list","What to bring for the night","Pillow, blanket, toothbrush, phone charger, change of clothes")}
+    </div>
+    <div class="card"><h2>🎒 What to bring and wear</h2>
+      ${area("bring_list","What to bring","Your own drinks, ID, a fully charged phone, cash for Ubers")}
+      ${field("dress_code","Dress code","Black and gold, dress warm for walking between bars")}
+    </div>
+    <div class="card"><h2>🕘 Schedule</h2>
+      <div id="sched">${sched.map((s,i)=>`<div class="sched-row"><input data-si="${i}" data-sk="time" value="${esc(s.time||"")}" placeholder="7:00 PM"><input data-si="${i}" data-sk="what" value="${esc(s.what||"")}" placeholder="Pregame starts"><button class="btn danger sm" data-srm="${i}" aria-label="Remove step">✕</button></div>`).join("")}</div>
+      <button class="btn ghost sm" id="addSched">+ Add a step</button>
+    </div>
+    <div class="card"><h2>❓ Good to know</h2>
+      ${area("faq","FAQ, rules, anything else","Uber split, house rules, what time things wrap up...")}
+    </div>
+    <div class="card"><h2>⚙️ Page settings</h2>
+      ${tog("rsvp_open","RSVPs open","Turn off to stop new sign-ups. Existing guests can still edit.")}
+      ${tog("show_guest_list","Show guest list","Guests see first names and who's coming.")}
+      ${tog("address_public","Show address to everyone","Off means only people who RSVP see your address. Promo code is always RSVP-only.")}
+    </div>
+    <div class="savebar"><button class="btn block" id="saveDetails">Save event details</button></div>`;
+  },
+  bind_details(){
+    const mark=()=>{this.dirty=true;$("#saveDetails").textContent="Save event details •"};
+    $$("[data-k]").forEach(i=>i.oninput=i.onchange=()=>{this.draft[i.dataset.k]=i.type==="checkbox"?i.checked:i.value;mark()});
+    $$("[data-si]").forEach(i=>i.oninput=()=>{this.draft.schedule[+i.dataset.si][i.dataset.sk]=i.value;mark()});
+    $$("[data-srm]").forEach(b=>b.onclick=()=>{this.draft.schedule.splice(+b.dataset.srm,1);this.dirty=true;this.render()});
+    $("#addSched").onclick=()=>{if(!Array.isArray(this.draft.schedule))this.draft.schedule=[];this.draft.schedule.push({time:"",what:""});this.dirty=true;this.render();const ins=$$("[data-sk='time']");ins[ins.length-1].focus()};
+    if(this.dirty)$("#saveDetails").textContent="Save event details •";
+    $("#saveDetails").onclick=async()=>{
+      const tl=String(this.draft.ticket_link||"").trim();
+      if(tl&&!safeUrl(tl)){toast("Ticket link must start with https://");$("#d_ticket_link").focus();return}
+      const b=$("#saveDetails");b.disabled=true;b.textContent="Saving...";
+      try{this.draft.schedule=(this.draft.schedule||[]).filter(s=>s.time||s.what);this.data.settings=await rpc("nye_admin_save_settings",{p_session:this.session,p_settings:this.draft});this.draft=JSON.parse(JSON.stringify(this.data.settings));this.dirty=false;this.render();toast("Details saved. Guests see them now.")}
+      catch(e){b.disabled=false;b.textContent="Save event details •";this.fail(e)}
+    };
+  },
+
+  /* ----- account ----- */
+  tab_account(){
+    return `<div class="grid2">
+      <form class="card" id="pwForm"><h2>🔑 Change password</h2>
+        <p class="muted small" style="margin-top:0">Recommended. Anyone with the link can reach this sign-in page.</p>
+        <label for="pOld">Current password</label><input id="pOld" type="password" autocomplete="current-password">
+        <label for="pNew">New password</label><input id="pNew" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+        <button class="btn block" style="margin-top:14px">Update password</button>
+        <div class="err" id="pErr"></div>
+      </form>
+      <div class="card"><h2>👋 Sign out</h2><p class="muted small" style="margin-top:0">Signs this device out of the host dashboard.</p><button class="btn ghost" id="logout">Sign out</button></div>
+    </div>`;
+  },
+  bind_account(){
+    $("#pwForm").onsubmit=async ev=>{
+      ev.preventDefault();$("#pErr").textContent="";
+      try{const r=await rpc("nye_admin_change_password",{p_session:this.session,p_old:$("#pOld").value,p_new:$("#pNew").value});
+        if(r.error){$("#pErr").textContent=r.error;return}
+        $("#pOld").value="";$("#pNew").value="";toast("Password updated")}catch(e){this.fail(e)}
+    };
+    $("#logout").onclick=async()=>{try{await rpc("nye_admin_logout",{p_session:this.session})}catch(e){}store("nye_admin",null);location.hash="";}
+  }
+};
+</script>
+</body>
+</html>
