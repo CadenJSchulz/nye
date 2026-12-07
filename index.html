@@ -690,7 +690,7 @@ const A={
       <label class="l" for="es">Subject</label><input id="es" placeholder="Train times are posted">
       <label class="l" for="em">Message</label><textarea id="em" style="min-height:170px" placeholder="Write your update. Every email includes a button to open the party page."></textarea>
       <button class="btn block" style="margin-top:16px" data-a="send" ${m.configured?"":"disabled"}>Send to everyone</button><div class="err" id="ex"></div>
-      <p class="small dim" style="margin:12px 0 0">Free Gmail sending allows about 100 emails a day. ${m.sent_today} sent in the last 24 hours.</p></section>
+      <p class="small dim" style="margin:12px 0 0">The free Resend plan allows 100 emails a day. ${m.sent_today} sent in the last 24 hours.</p></section>
       <section class="card">${secH("list","Sent emails","Most recent first")}
       ${m.log.length?m.log.map(l=>`<div class="gr"><span>${esc(l.subject||l.kind)} <span class="dim small">· ${l.recipients} ${l.recipients===1?"person":"people"}</span></span><span class="small ${l.status&&l.status<400?"":"dim"}">${l.status?(l.status<400?"Sent":"Failed ("+l.status+")"):"Sending"} · ${ago(l.created_at)}</span></div>`).join(""):`<div class="empty">Nothing sent yet.</div>`}</section></div>`;
   },
@@ -703,23 +703,25 @@ const A={
 
   t_setup(){
     const m=this.data.mail;
-    return `<div class="cols"><section class="card">${secH("mail","Email setup",m.configured?"Connected":"Not connected yet")}
-      <p class="muted" style="margin:0">Emails send for free from your Gmail through a small Google Apps Script, with the sender name NYE Planning Agent.</p>
+    return `<div class="cols"><section class="card">${secH("mail","Email setup",m.configured?`Connected, sending from ${m.from}`:"Not connected yet")}
+      <p class="muted" style="margin:0">Login codes, confirmations, and updates send through Resend from your vibance.co domain, with the sender name NYE Planning Agent. Free for up to 100 emails a day.</p>
       <ol style="padding-left:20px;color:var(--ink2);margin:16px 0 0">
-        <li style="margin-bottom:8px">Open <a href="https://script.new" target="_blank" rel="noopener">script.new</a> while signed in to your Gmail.</li>
-        <li style="margin-bottom:8px">Delete the sample code, paste in the mailer file Claude sent you, and rename the project to NYE Mailer.</li>
-        <li style="margin-bottom:8px">Pick the <b>authorize</b> function in the toolbar and click Run. Allow the permissions. If Google says the app isn't verified, click Advanced, then Go to NYE Mailer.</li>
-        <li style="margin-bottom:8px">Click Deploy, then New deployment, then pick Web app. Set Execute as to Me and Who has access to Anyone. Click Deploy.</li>
-        <li>Copy the Web app URL and paste it below.</li>
+        <li style="margin-bottom:8px">Create a free account at <a href="https://resend.com/signup" target="_blank" rel="noopener">resend.com</a>.</li>
+        <li style="margin-bottom:8px">Go to Domains, click Add domain, and enter <b>nye.vibance.co</b>.</li>
+        <li style="margin-bottom:8px">Click Auto configure and sign in to the Cloudflare account that holds vibance.co, or add the DNS records Resend shows in Cloudflare. Wait until the domain says Verified.</li>
+        <li style="margin-bottom:8px">Go to API Keys, click Create API key, choose Sending access for nye.vibance.co, and copy the key.</li>
+        <li>Paste the key below and click Save.</li>
       </ol>
-      <label class="l" for="mu">Web app URL</label><input id="mu" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(m.url||"")}">
-      <div class="row" style="margin-top:14px"><button class="btn" data-a="saveurl">Save</button><button class="btn ghost" data-a="test" ${m.configured?"":"disabled"}>Send me a test email</button></div>
+      <label class="l" for="rk">Resend API key</label><input id="rk" type="password" autocomplete="off" placeholder="${m.has_key?"Saved. Paste a new key to replace it.":"re_..."}">
+      <label class="l" for="rf">Send from</label><input id="rf" type="email" value="${esc(m.from||"rsvp@nye.vibance.co")}">
+      <div class="row" style="margin-top:14px"><button class="btn" data-a="saveresend">Save</button><button class="btn ghost" data-a="test" ${m.configured?"":"disabled"}>Send me a test email</button></div>
       <div class="err" id="ux"></div></section>
       <section class="card">${secH("list","How guests log in","")}
-      <ul class="list"><li>First time: they enter their email and fill out the RSVP. No code needed.</li><li>They get a confirmation email, which also catches typos in their address.</li><li>Same device later: they're already logged in.</li><li>New device: they enter their email and get a 6-digit code.</li><li>Codes expire in 15 minutes and lock after 5 wrong tries.</li></ul></section></div>`;
+      <ul class="list"><li>First time: they enter their email and fill out the RSVP. No code needed.</li><li>They get a confirmation email, which also catches typos in their address.</li><li>Same device later: they're already logged in.</li><li>New device: they enter their email and get a 6-digit code.</li><li>Codes expire in 15 minutes and lock after 5 wrong tries.</li></ul>
+      ${m.log.length&&m.log[0].error?`<div class="l">Last error from Resend</div><p class="small muted" style="margin:0">${esc(m.log[0].error)}</p>`:""}</section></div>`;
   },
   b_setup(){
-    $("[data-a=saveurl]").onclick=async()=>{$("#ux").textContent="";try{const r=await rpc("nye_admin_set_mail",{p_session:this.session,p_url:$("#mu").value.trim()});if(r.error){$("#ux").textContent=r.error;return}await this.load();this.render();toast("Email connected. Send yourself a test.")}catch(e){this.fail(e)}};
+    $("[data-a=saveresend]").onclick=async()=>{$("#ux").textContent="";try{const r=await rpc("nye_admin_set_resend",{p_session:this.session,p_key:$("#rk").value.trim(),p_from:$("#rf").value.trim()});if(r.error){$("#ux").textContent=r.error;return}await this.load();this.render();toast("Email connected. Send yourself a test.")}catch(e){this.fail(e)}};
     $("[data-a=test]").onclick=async()=>{try{await rpc("nye_admin_test_mail",{p_session:this.session});toast("Test sent to your host email. Check your inbox.");setTimeout(async()=>{await this.load();if(this.tab==="setup")this.render()},6000)}catch(e){this.fail(e)}};
   },
 
