@@ -136,8 +136,6 @@ function fmtDate(d){if(!d)return"";const x=new Date(d+"T12:00:00");if(isNaN(x))r
 function mapsLink(addr){return "https://maps.google.com/?q="+encodeURIComponent(addr)}
 
 /* ---------- router ---------- */
-window.addEventListener("hashchange",route);
-route();
 function route(){ if(location.hash===ADMIN_HASH) Admin.start(); else Guest.start(); }
 
 /* =====================================================================
@@ -594,6 +592,8 @@ const Admin={
     $("#logout").onclick=async()=>{try{await rpc("nye_admin_logout",{p_session:this.session})}catch(e){}store("nye_admin",null);location.hash="";}
   }
 };
+window.addEventListener("hashchange",route);
+route();
 </script>
 </body>
 </html>
